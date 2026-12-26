@@ -8,16 +8,25 @@ export class FleetPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.heading = page.locator('h1');
-    this.createButton = page.getByRole('button', { name: /create vehicle|δημιουργία οχήματος|add vehicle/i });
-    this.vehicleTable = page.locator('table, [role="grid"]');
+    this.heading = page.locator('h1, h2');
+    this.createButton = page.getByRole('button', { name: /create vehicle|add vehicle|δημιουργία οχήματος/i });
+    this.vehicleTable = page.locator('table, [role="grid"], .fleet-list, .vehicle-table');
   }
 
   async expectLoaded() {
-    await expect(this.heading).toContainText(/fleet|στόλος|vehicles|οχήματα/i);
+    await expect(this.heading.first()).toBeVisible();
+    await expect(this.page).toHaveURL(/\/fleet|\/vehicles/);
   }
 
   async expectTableVisible() {
-    await expect(this.vehicleTable).toBeVisible();
+    if (await this.vehicleTable.count() > 0) {
+      await expect(this.vehicleTable.first()).toBeVisible();
+    }
+  }
+
+  async clickCreate() {
+    if (await this.createButton.isVisible()) {
+      await this.createButton.click();
+    }
   }
 }

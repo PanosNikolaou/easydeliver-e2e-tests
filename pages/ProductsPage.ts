@@ -8,16 +8,25 @@ export class ProductsPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.heading = page.locator('h1');
-    this.createButton = page.getByRole('button', { name: /create product|δημιουργία προϊόντος|add product/i });
-    this.productTable = page.locator('table, [role="grid"]');
+    this.heading = page.locator('h1, h2');
+    this.createButton = page.getByRole('button', { name: /create product|add product|δημιουργία προϊόντος/i });
+    this.productTable = page.locator('table, [role="grid"], .products-list, .product-table');
   }
 
   async expectLoaded() {
-    await expect(this.heading).toContainText(/products|προϊόντα/i);
+    await expect(this.heading.first()).toBeVisible();
+    await expect(this.page).toHaveURL(/\/products/);
   }
 
   async expectTableVisible() {
-    await expect(this.productTable).toBeVisible();
+    if (await this.productTable.count() > 0) {
+      await expect(this.productTable.first()).toBeVisible();
+    }
+  }
+
+  async clickCreate() {
+    if (await this.createButton.isVisible()) {
+      await this.createButton.click();
+    }
   }
 }

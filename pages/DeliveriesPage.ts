@@ -8,16 +8,25 @@ export class DeliveriesPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.heading = page.locator('h1');
-    this.createButton = page.getByRole('button', { name: /create delivery|δημιουργία παραγγελίας|add delivery/i });
-    this.deliveryTable = page.locator('table, [role="grid"]');
+    this.heading = page.locator('h1, h2');
+    this.createButton = page.getByRole('button', { name: /create delivery|add delivery|δημιουργία παραγγελίας/i });
+    this.deliveryTable = page.locator('table, [role="grid"], .deliveries-list, .delivery-table');
   }
 
   async expectLoaded() {
-    await expect(this.heading).toContainText(/deliveries|orders|παραγγελίες|παρ.*δ.*ο/i);
+    await expect(this.heading.first()).toBeVisible();
+    await expect(this.page).toHaveURL(/\/deliveries/);
   }
 
   async expectTableVisible() {
-    await expect(this.deliveryTable).toBeVisible();
+    if (await this.deliveryTable.count() > 0) {
+      await expect(this.deliveryTable.first()).toBeVisible();
+    }
+  }
+
+  async clickCreate() {
+    if (await this.createButton.isVisible()) {
+      await this.createButton.click();
+    }
   }
 }

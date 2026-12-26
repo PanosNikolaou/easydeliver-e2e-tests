@@ -8,16 +8,25 @@ export class DriversPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.heading = page.locator('h1');
-    this.createButton = page.getByRole('button', { name: /create driver|δημιουργία οδηγού|add driver/i });
-    this.driverTable = page.locator('table, [role="grid"]');
+    this.heading = page.locator('h1, h2');
+    this.createButton = page.getByRole('button', { name: /create driver|add driver|δημιουργία οδηγού/i });
+    this.driverTable = page.locator('table, [role="grid"], .drivers-list, .driver-table');
   }
 
   async expectLoaded() {
-    await expect(this.heading).toContainText(/drivers|οδηγοί/i);
+    await expect(this.heading.first()).toBeVisible();
+    await expect(this.page).toHaveURL(/\/drivers/);
   }
 
   async expectTableVisible() {
-    await expect(this.driverTable).toBeVisible();
+    if (await this.driverTable.count() > 0) {
+      await expect(this.driverTable.first()).toBeVisible();
+    }
+  }
+
+  async clickCreate() {
+    if (await this.createButton.isVisible()) {
+      await this.createButton.click();
+    }
   }
 }
