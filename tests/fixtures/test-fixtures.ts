@@ -36,7 +36,8 @@ export const test = base.extend<TestFixtures>({
   authenticatedPage: async ({ page, request }, use) => {
     await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60000 });
 
-    const loginResp = await request.post('/auth/admin/login', {
+    // Login via demo API and inject token
+    const loginResp = await request.post('/auth/demo/login', {
       data: { identifier: DEMO_EMAIL, pin: DEMO_PIN },
     });
 
