@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures/test-fixtures';
+import { test, expect } from '../fixtures/test-fixtures';
 import { LoginPage } from '../../pages/LoginPage';
 
 test.describe('Login Page', () => {
@@ -92,3 +92,4 @@ test.describe('Login Page', () => {
     await expect(page.locator('h1')).toContainText(/easydeliver|sign in|σύνδεση/i);
   });
 });
+

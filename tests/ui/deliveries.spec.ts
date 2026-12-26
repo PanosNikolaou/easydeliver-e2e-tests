@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures/test-fixtures';
+import { test, expect } from '../fixtures/test-fixtures';
 import { DashboardPage } from '../../pages/DashboardPage';
 import { DeliveriesPage } from '../../pages/DeliveriesPage';
 
@@ -27,3 +27,4 @@ test.describe('Deliveries Page (Authenticated)', () => {
     await deliveriesPage.expectTableVisible();
   });
 });
+

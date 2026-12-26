@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures/test-fixtures';
+import { test, expect } from '../fixtures/test-fixtures';
 
 test.describe('API Health & Connectivity', () => {
   test('health endpoint returns ok', async ({ request, apiBase }) => {
@@ -54,3 +54,4 @@ test.describe('API Health & Connectivity', () => {
     expect(response.ok()).toBeTruthy();
   });
 });
+

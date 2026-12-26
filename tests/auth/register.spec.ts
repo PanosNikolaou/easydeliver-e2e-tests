@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures/test-fixtures';
+import { test, expect } from '../fixtures/test-fixtures';
 import { RegisterPage } from '../../pages/RegisterPage';
 
 test.describe('Registration Page', () => {
@@ -126,3 +126,4 @@ test.describe('Registration Page', () => {
     await registerPage.expectNoError();
   });
 });
+

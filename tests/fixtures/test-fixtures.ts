@@ -46,6 +46,7 @@ export const test = base.extend<TestFixtures>({
       if (token) {
         await page.evaluate((t: string) => {
           localStorage.setItem('easydeliver.token', t);
+          localStorage.setItem('easydeliver.locale', 'en');
         }, token);
         await page.reload({ waitUntil: 'domcontentloaded' });
       }

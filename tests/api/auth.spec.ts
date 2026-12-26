@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures/test-fixtures';
+import { test, expect } from '../fixtures/test-fixtures';
 
 test.describe('Authentication (Demo Mode)', () => {
   test('demo login succeeds and redirects to dashboard', async ({ page, apiBase }) => {
@@ -31,3 +31,4 @@ test.describe('Authentication (Demo Mode)', () => {
     await expect(page.locator('h1')).toContainText(/easydeliver/i);
   });
 });
+

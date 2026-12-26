@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures/test-fixtures';
+import { test, expect } from '../fixtures/test-fixtures';
 import { DashboardPage } from '../../pages/DashboardPage';
 import { SettingsPage } from '../../pages/SettingsPage';
 
@@ -59,3 +59,4 @@ test.describe('Settings Page (Authenticated)', () => {
     await settingsPage.clickCategory(/eu|εΕ|κανονισμοί/i);
   });
 });
+

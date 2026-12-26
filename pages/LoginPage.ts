@@ -1,7 +1,8 @@
-import { type Page, type Locator } from '@playwright/test';
+import { type Page, type Locator, expect } from '@playwright/test';
 
 export class LoginPage {
   readonly page: Page;
+  readonly heading: Locator;
   readonly usernameInput: Locator;
   readonly passwordInput: Locator;
   readonly pinInput: Locator;
@@ -11,6 +12,7 @@ export class LoginPage {
 
   constructor(page: Page) {
     this.page = page;
+    this.heading = page.locator('h1');
     this.usernameInput = page.getByLabel(/username|όνομα χρήστη/i);
     this.passwordInput = page.getByLabel(/password|κωδικός πρόσβασης/i);
     this.pinInput = page.getByLabel(/pin/i);
@@ -20,7 +22,7 @@ export class LoginPage {
   }
 
   async goto() {
-    await this.page.goto('/');
+    await this.page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60000 });
   }
 
   async login(username: string, password: string) {

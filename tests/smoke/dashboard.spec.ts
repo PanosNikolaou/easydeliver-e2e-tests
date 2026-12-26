@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures/test-fixtures';
+import { test, expect } from '../fixtures/test-fixtures';
 
 test.describe('Dashboard UI (Smoke)', () => {
   test('dashboard loads and shows stats', async ({ authenticatedPage }) => {
@@ -39,3 +39,4 @@ test.describe('Dashboard UI (Smoke)', () => {
     await expect(page.locator('h1')).toContainText(/drivers|οδηγοί/i);
   });
 });
+

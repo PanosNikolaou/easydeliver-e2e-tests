@@ -1,4 +1,4 @@
-import { type Page, type Locator } from '@playwright/test';
+import { type Page, type Locator, expect } from '@playwright/test';
 
 export class RegisterPage {
   readonly page: Page;
@@ -34,8 +34,7 @@ export class RegisterPage {
   }
 
   async goto() {
-    await this.page.goto('/');
-    // Switch to register mode if on login
+    await this.page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60000 });
     const registerBtn = this.page.getByRole('button', { name: /need an account|δεν έχετε λογαριασμό/i });
     if (await registerBtn.isVisible()) {
       await registerBtn.click();

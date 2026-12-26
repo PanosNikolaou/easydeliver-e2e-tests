@@ -1,16 +1,14 @@
-import { type Page, type Locator } from '@playwright/test';
+import { type Page, type Locator, expect } from '@playwright/test';
 
 export class DashboardPage {
   readonly page: Page;
   readonly heading: Locator;
-  readonly sidebarNav: Locator;
   readonly statCards: Locator;
   readonly demoBanner: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.heading = page.locator('h1');
-    this.sidebarNav = page.locator('nav button, .nav-item');
     this.statCards = page.locator('[data-testid="stat-card"], .stat-card');
     this.demoBanner = page.locator('.demo-banner');
   }
@@ -24,10 +22,11 @@ export class DashboardPage {
   }
 
   async clickNavItem(text: string) {
-    await this.page.getByRole('button', { name: new RegExp(text, 'i') }).click();
+    const btn = this.page.locator('button').filter({ hasText: new RegExp(text, 'i') }).first();
+    await btn.click();
   }
 
   async expectNavItem(text: string) {
-    await expect(this.page.getByRole('button', { name: new RegExp(text, 'i') })).toBeVisible();
+    await expect(this.page.locator('button').filter({ hasText: new RegExp(text, 'i') }).first()).toBeVisible();
   }
 }

@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures/test-fixtures';
+import { test, expect } from '../fixtures/test-fixtures';
 import { DashboardPage } from '../../pages/DashboardPage';
 import { OrganizationPage } from '../../pages/OrganizationPage';
 
@@ -33,3 +33,4 @@ test.describe('Organization Page (Authenticated)', () => {
     }
   });
 });
+
